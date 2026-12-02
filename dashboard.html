@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | LaundryKu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <p class="brand"><span aria-hidden="true">🧺</span> LaundryKu</p>
+    <nav aria-label="Navigasi utama">
+      <ul class="menu">
+        <li><a href="#ringkasan">Ringkasan</a></li>
+        <li><a href="#input">Input Transaksi</a></li>
+        <li><a href="#transaksi">Daftar Transaksi</a></li>
+      </ul>
+    </nav>
+    <p class="user">
+      <span id="nama-petugas">Petugas</span>
+      <button type="button" id="logout" class="btn btn-kecil btn-outline-putih">Keluar</button>
+    </p>
+  </header>
+
+  <main class="konten">
+    <h1>Dashboard Penjualan Laundry</h1>
+
+    <section id="ringkasan" aria-labelledby="h-ringkasan">
+      <h2 id="h-ringkasan">Ringkasan</h2>
+      <ul class="ringkasan">
+        <li class="card stat stat-utama"><span class="ikon" aria-hidden="true">🧾</span><strong id="sum-total">0</strong><span>Total Transaksi</span></li>
+        <li class="card stat"><span class="ikon" aria-hidden="true">⏳</span><strong id="sum-0">0</strong><span>Menunggu</span></li>
+        <li class="card stat"><span class="ikon" aria-hidden="true">🔄</span><strong id="sum-1">0</strong><span>Diproses</span></li>
+        <li class="card stat"><span class="ikon" aria-hidden="true">✅</span><strong id="sum-2">0</strong><span>Selesai</span></li>
+        <li class="card stat"><span class="ikon" aria-hidden="true">📦</span><strong id="sum-3">0</strong><span>Sudah Diambil</span></li>
+        <li class="card stat stat-utama"><span class="ikon" aria-hidden="true">💰</span><strong id="sum-pendapatan">Rp0</strong><span>Total Pendapatan</span></li>
+      </ul>
+    </section>
+
+    <section id="input" class="card" aria-labelledby="h-input">
+      <h2 id="h-input">Input Transaksi</h2>
+      <form id="form-trx" novalidate>
+        <input type="hidden" id="trx-id">
+        <fieldset class="grid-form">
+          <legend class="sr-only">Data transaksi laundry</legend>
+          <label class="field">
+            <span>Kode Transaksi</span>
+            <input type="text" id="kode" placeholder="LDR-007" required>
+            <small class="error" id="err-kode" role="alert"></small>
+          </label>
+          <label class="field">
+            <span>Nama Pelanggan</span>
+            <input type="text" id="nama" placeholder="Nama pelanggan" required>
+            <small class="error" id="err-nama" role="alert"></small>
+          </label>
+          <label class="field">
+            <span>Berat Pakaian (kg)</span>
+            <input type="number" id="berat" min="0.1" max="100" step="0.1" placeholder="0.0" required>
+            <small class="error" id="err-berat" role="alert"></small>
+          </label>
+          <label class="field">
+            <span>Jenis Layanan</span>
+            <select id="layanan" required>
+              <option value="">-- Pilih layanan --</option>
+            </select>
+            <small class="error" id="err-layanan" role="alert"></small>
+          </label>
+          <label class="field">
+            <span>Tanggal Masuk</span>
+            <input type="date" id="tanggal" required>
+            <small class="error" id="err-tanggal" role="alert"></small>
+          </label>
+          <label class="field">
+            <span>Status</span>
+            <select id="status"></select>
+          </label>
+        </fieldset>
+        <p class="total-preview">Total harga: <output id="total-preview" for="berat layanan">Rp0</output></p>
+        <p class="aksi-form">
+          <button type="submit" class="btn btn-utama" id="btn-simpan">Simpan Transaksi</button>
+          <button type="button" class="btn btn-outline" id="btn-batal" hidden>Batal Edit</button>
+        </p>
+      </form>
+    </section>
+
+    <section id="transaksi" class="card" aria-labelledby="h-transaksi">
+      <h2 id="h-transaksi">Daftar Transaksi</h2>
+      <form class="toolbar" role="search" onsubmit="return false">
+        <label class="field">
+          <span>Cari</span>
+          <input type="search" id="cari" placeholder="Kode atau nama pelanggan">
+        </label>
+        <label class="field">
+          <span>Filter Status</span>
+          <select id="filter"><option value="">Semua status</option></select>
+        </label>
+      </form>
+
+      <section class="tabel-wrap" tabindex="0" aria-label="Tabel transaksi, dapat digulir">
+        <table>
+          <caption class="sr-only">Daftar transaksi laundry</caption>
+          <thead>
+            <tr>
+              <th scope="col">Kode</th>
+              <th scope="col">Pelanggan</th>
+              <th scope="col">Berat</th>
+              <th scope="col">Layanan</th>
+              <th scope="col">Total</th>
+              <th scope="col">Tanggal Masuk</th>
+              <th scope="col">Status</th>
+              <th scope="col">Diambil</th>
+              <th scope="col">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </section>
+      <p class="kosong" id="kosong" hidden>Tidak ada transaksi yang cocok.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 LaundryKu &middot; Sistem Input Data Penjualan Laundry</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

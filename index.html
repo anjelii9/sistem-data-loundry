@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Petugas | LaundryKu</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="halaman-login">
+  <main class="login-wrap">
+    <section class="card login-card" aria-labelledby="judul-login">
+      <p class="logo" aria-hidden="true">🧺</p>
+      <h1 id="judul-login">Sistem Input Data Penjualan Laundry</h1>
+      <p class="muted">Masuk sebagai petugas untuk mencatat transaksi.</p>
+
+      <form id="form-login" novalidate>
+        <label class="field">
+          <span>Username</span>
+          <input type="text" id="username" name="username" autocomplete="username" placeholder="admin" required>
+          <small class="error" id="err-username" role="alert"></small>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+          <small class="error" id="err-password" role="alert"></small>
+        </label>
+        <p class="error error-umum" id="err-login" role="alert"></p>
+        <button type="submit" class="btn btn-utama btn-penuh">Masuk</button>
+      </form>
+
+      <p class="hint">Akun demo: <strong>admin</strong> / <strong>admin123</strong></p>
+    </section>
+  </main>
+  <script src="js/data.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
