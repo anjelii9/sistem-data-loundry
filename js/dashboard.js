@@ -48,6 +48,9 @@
           <input type="checkbox" class="cek-ambil" data-id="${t.id}" aria-label="Sudah diambil ${esc(t.kode)}" ${t.status === 'Sudah Diambil' ? 'checked' : ''}>
         </td>
         <td data-label="Aksi">
+          ${t.status === 'Selesai' || t.status === 'Sudah Diambil'
+            ? `<button type="button" class="btn btn-kecil btn-utama" data-aksi="struk" data-id="${t.id}">Cetak Struk</button>`
+            : ''}
           <button type="button" class="btn btn-kecil btn-outline" data-aksi="edit" data-id="${t.id}">Edit</button>
           <button type="button" class="btn btn-kecil btn-bahaya" data-aksi="hapus" data-id="${t.id}">Hapus</button>
         </td>
@@ -124,13 +127,79 @@
   $('btn-batal').addEventListener('click', () => { resetForm(); $('kode').value = kodeBerikut(); });
   ['berat', 'layanan'].forEach(id => $(id).addEventListener('input', updatePreview));
 
+  /* ---------- Cetak struk (jendela baru) ---------- */
+  function cetakStruk(t) {
+    const l = LAYANAN[t.layanan];
+    const tglCetak = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    const baris = (k, v) => `<div class="b"><span>${k}</span><span class="r">${v}</span></div>`;
+
+    const html = `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Struk ${esc(t.kode)}</title>
+<style>
+  @page { size: 80mm auto; margin: 4mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; padding: 14px; max-width: 320px; background: #fff; color: #000; font: 13px/1.5 "Courier New", monospace; }
+  h1 { font-size: 18px; text-align: center; margin: 0; }
+  p { margin: 0; }
+  .c { text-align: center; }
+  hr { border: 0; border-top: 1px dashed #000; margin: 8px 0; }
+  .b { display: flex; justify-content: space-between; gap: 8px; }
+  .r { text-align: right; }
+  .total { font-size: 15px; font-weight: 700; }
+  .alamat { font-size: 11px; }
+  .tombol { display: flex; gap: 8px; margin-top: 16px; }
+  .tombol button { flex: 1; padding: 8px; font: inherit; cursor: pointer; }
+  @media print { body { padding: 0; max-width: none; } .tombol { display: none; } }
+</style>
+</head>
+<body>
+  <h1>${esc(TOKO.nama)}</h1>
+  <p class="c">Struk Laundry</p>
+  <hr>
+  ${baris('Kode', esc(t.kode))}
+  ${baris('Pelanggan', esc(t.nama))}
+  ${baris('Tgl masuk', formatTanggal(t.tanggal))}
+  ${baris('Tgl cetak', tglCetak)}
+  ${baris('Kasir', esc(sesi.nama))}
+  <hr>
+  ${baris('Layanan', esc(l.nama))}
+  ${baris('Berat', t.berat + ' kg')}
+  ${baris('Harga/kg', formatRupiah(l.harga))}
+  <hr>
+  <div class="b total"><span>Total</span><span>${formatRupiah(t.total)}</span></div>
+    <p class="c" style="margin-top:6px">Terima kasih telah mencuci di ${esc(TOKO.nama)}.</p>
+  <hr>
+  <p class="c alamat">${esc(TOKO.alamat)}${TOKO.telepon ? '<br>Telp/WA: ' + esc(TOKO.telepon) : ''}</p>
+  <div class="tombol">
+    <button onclick="window.print()">Cetak</button>
+    <button onclick="window.close()">Tutup</button>
+  </div>
+  <script>window.addEventListener('load', function () { setTimeout(function () { window.print(); }, 300); });<\/script>
+</body>
+</html>`;
+
+    const w = window.open('', '_blank', 'width=400,height=680');
+    if (!w) {
+      alert('Pop-up diblokir browser. Klik ikon pop-up di ujung kanan address bar, pilih "Selalu izinkan", lalu klik Cetak Struk lagi.');
+      return;
+    }
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+  }
+
   /* ---------- Aksi tabel ---------- */
   $('tbody').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-aksi]');
     if (!btn) return;
     const id = Number(btn.dataset.id);
     const t = data.find(x => x.id === id);
-    if (btn.dataset.aksi === 'edit') {
+    if (btn.dataset.aksi === 'struk') {
+      cetakStruk(t);
+    } else if (btn.dataset.aksi === 'edit') {
       $('trx-id').value = t.id;
       $('kode').value = t.kode; $('nama').value = t.nama; $('berat').value = t.berat;
       $('layanan').value = t.layanan; $('tanggal').value = t.tanggal; $('status').value = t.status;

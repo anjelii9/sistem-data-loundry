@@ -1,6 +1,14 @@
 /* Data bersama: konstanta, LocalStorage, helper */
 const KEY_TRX = 'laundry_transaksi';
 const KEY_SESI = 'laundry_sesi';
+const KEY_PETUGAS = 'laundry_petugas';
+
+/* Data toko: tampil di struk. Ubah sesuai laundry kamu. */
+const TOKO = {
+  nama: 'LaundryKu',
+  alamat: 'Jl. Contoh No. 1, Kota Anda',
+  telepon: ''
+};
 
 const LAYANAN = {
   cuci_lipat:   { nama: 'Wash, Dry & Fold (Cuci Lipat)',   harga: 6000 },
@@ -41,6 +49,30 @@ function ambilTransaksi() {
 }
 function simpanTransaksi(data) { localStorage.setItem(KEY_TRX, JSON.stringify(data)); }
 
+/* ---------- Akun kasir ---------- */
+function petugasTersimpan() {
+  try {
+    const raw = localStorage.getItem(KEY_PETUGAS);
+    if (raw) return JSON.parse(raw);
+  } catch (e) { /* data rusak: anggap kosong */ }
+  return [];
+}
+function semuaPetugas() { return PETUGAS.concat(petugasTersimpan()); }
+function usernameTerpakai(u) {
+  const x = String(u).toLowerCase();
+  return semuaPetugas().some(p => p.username === x);
+}
+function tambahPetugas(p) {
+  const daftar = petugasTersimpan();
+  daftar.push({ username: p.username, password: p.password, nama: p.nama });
+  localStorage.setItem(KEY_PETUGAS, JSON.stringify(daftar));
+}
+function cariPetugas(username, password) {
+  const u = String(username).toLowerCase();
+  return semuaPetugas().find(p => p.username === u && p.password === password);
+}
+
+/* ---------- Sesi ---------- */
 function sesiAktif() {
   try { return JSON.parse(sessionStorage.getItem(KEY_SESI)); } catch (e) { return null; }
 }

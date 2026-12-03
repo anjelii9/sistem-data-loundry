@@ -3,32 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login Petugas | LaundryKu</title>
+  <title>Masuk | LaundryKu</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="halaman-login">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-kaos" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></symbol>
+  </svg>
+
   <main class="login-wrap">
-    <section class="card login-card" aria-labelledby="judul-login">
-      <p class="logo" aria-hidden="true">🧺</p>
-      <h1 id="judul-login">Sistem Input Data Penjualan Laundry</h1>
-      <p class="muted">Masuk sebagai petugas untuk mencatat transaksi.</p>
+    <section class="login-info" aria-label="Tentang aplikasi">
+      <p class="brand"><span class="logo-kotak ikon"><svg aria-hidden="true"><use href="#i-kaos"/></svg></span> LaundryKu</p>
+      <h2>Catat cucian masuk, pantau sampai diambil.</h2>
+      <p>Kode transaksi, berat, layanan, dan status tersimpan rapi di satu tempat.</p>
+    </section>
 
-      <form id="form-login" novalidate>
-        <label class="field">
-          <span>Username</span>
-          <input type="text" id="username" name="username" autocomplete="username" placeholder="admin" required>
-          <small class="error" id="err-username" role="alert"></small>
-        </label>
-        <label class="field">
-          <span>Password</span>
-          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
-          <small class="error" id="err-password" role="alert"></small>
-        </label>
-        <p class="error error-umum" id="err-login" role="alert"></p>
-        <button type="submit" class="btn btn-utama btn-penuh">Masuk</button>
-      </form>
+    <section class="login-form-wrap">
+      <section class="card login-card" aria-labelledby="judul-login">
+        <h1 id="judul-login">Masuk sebagai petugas</h1>
+        <p class="muted">Gunakan akun petugas untuk mencatat transaksi.</p>
 
-      <p class="hint">Akun demo: <strong>admin</strong> / <strong>admin123</strong></p>
+        <form id="form-login" novalidate>
+          <label class="field">
+            <span>Username</span>
+            <input type="text" id="username" name="username" autocomplete="username" placeholder="admin" required>
+            <small class="error" id="err-username" role="alert"></small>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <small class="error" id="err-password" role="alert"></small>
+          </label>
+          <p class="error error-umum" id="err-login" role="alert"></p>
+          <button type="submit" class="btn btn-utama btn-penuh">Masuk</button>
+        </form>
+        
+        <p class="pindah">Belum punya akun? <a href="register.html">Daftar sebagai kasir</a></p>
+        <p class="hint">Akun demo: <strong>admin</strong> / <strong>admin123</strong></p>
+      </section>
     </section>
   </main>
   <script src="js/data.js"></script>
