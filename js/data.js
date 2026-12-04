@@ -6,8 +6,8 @@ const KEY_PETUGAS = 'laundry_petugas';
 /* Data toko: tampil di struk. Ubah sesuai laundry kamu. */
 const TOKO = {
   nama: 'LaundryKu',
-  alamat: 'Jl. Contoh No. 1, Kota Anda',
-  telepon: ''
+  alamat: 'Jl. Rajawali, No. 123, Jakarta',
+  telepon: '089533776313'
 };
 
 const LAYANAN = {

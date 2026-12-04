@@ -12,7 +12,7 @@
     $('err-login').textContent = '';
     if (!u || !p) return;
 
-    const akun = PETUGAS.find(x => x.username === u && x.password === p);
+    const akun = cariPetugas(u, p);
     if (!akun) { $('err-login').textContent = 'Username atau password salah.'; return; }
     buatSesi(akun);
     location.replace('dashboard.html');
